@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — PrakritiPath</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Small inline styles for demo */
+    #geoBtn { margin-top: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="topbar">
+    <div class="row">
+      <img src="../logo.jpg" alt="logo" class="logo-small" />
+      <strong>PrakritiPath</strong>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Farmer Dashboard</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../login.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Background video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="../herb2.mp4" type="video/mp4" />
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard">
+    <!-- Upload Form -->
+    <div class="card">
+      <h2>🌱 Upload New Herb Batch</h2>
+      <form id="batchForm">
+        <label>Herb Name:</label>
+        <input type="text" placeholder="e.g., Tulsi, Ashwagandha" name="herbName" required />
+
+        <label>Batch ID:</label>
+        <input type="text" placeholder="Unique Batch Code" name="batchID" required />
+
+        <label>Geo-Tag Location:</label>
+        <input type="text" id="geoLocation" placeholder="Click 'Get My Location'" readonly required />
+        <button type="button" id="geoBtn">📍 Get My Location</button>
+
+        <label>Upload Herb Image/Video:</label>
+        <input type="file" accept="image/*,video/*" name="media" required />
+
+        <label>Notes:</label>
+        <textarea placeholder="Any extra details (e.g., organic, harvest date)" name="notes"></textarea>
+
+        <button type="submit" class="btn">Submit Batch</button>
+      </form>
+    </div>
+
+    <!-- Existing Batches -->
+    <div class="card">
+      <h2>📋 My Batches</h2>
+      <div class="batchItem">
+        🌱 Tulsi Batch — Geo: (28.7041, 77.1025)  
+        <br><small>Uploaded on 13 Sept 2025</small>
+      </div>
+      <div class="batchItem">
+        🌱 Ashwagandha Batch — Geo: (25.4358, 81.8463)  
+        <br><small>Uploaded on 10 Sept 2025</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const geoBtn = document.getElementById('geoBtn');
+    const geoInput = document.getElementById('geoLocation');
+
+    geoBtn.addEventListener('click', () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude.toFixed(6);
+            const lon = position.coords.longitude.toFixed(6);
+            geoInput.value = `${lat}, ${lon}`;
+          },
+          (error) => {
+            alert('Unable to fetch location. Please allow location access.');
+          }
+        );
+      } else {
+        alert('Geolocation is not supported by your browser.');
+      }
+    });
+
+    // Optional: handle form submit
+    document.getElementById('batchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Batch submitted with location: ' + geoInput.value);
+      // Here you can add code to send data to backend via fetch/AJAX
+    });
+  </script>
+</body>
+</html>

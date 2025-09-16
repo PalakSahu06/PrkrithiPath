@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PrakritiPath — QR Scanner</title>
+<link rel="stylesheet" href="style.css" />
+<!-- html5-qrcode library -->
+<script src="https://unpkg.com/html5-qrcode@2.3.6/minified/html5-qrcode.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <img src="logo.jpg" class="logo-small" alt="logo" />
+  <h2>Scan QR</h2>
+</header>
+
+<main class="dashboard">
+  <section class="card">
+    <div id="reader" style="width:100%;"></div>
+    <p class="small muted">If camera asks permission allow it. After scanning you'll be redirected to the product page.</p>
+  </section>
+</main>
+
+<script>
+  const html5QrCode = new Html5Qrcode("reader");
+  const qrConfig = { fps: 10, qrbox: {width: 250, height: 250} };
+
+  Html5Qrcode.getCameras().then(cameras => {
+    if (cameras && cameras.length) {
+      const cameraId = cameras[0].id;
+      html5QrCode.start(cameraId, qrConfig, qrMessage => {
+        // on success
+        console.log("QR:", qrMessage);
+        // assume qrMessage is a url or product id
+        window.location.href = qrMessage;
+        html5QrCode.stop();
+      }).catch(err => {
+        console.warn(err);
+      });
+    }
+  }).catch(err => console.warn(err));
+</script>
+</body>
+</html>

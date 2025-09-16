@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PrakritiPath — Product</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <img src="logo.jpg" class="logo-small" alt="logo" />
+  <h2>PrakritiPath — Product Journey</h2>
+  <a class="btn small" href="customer-dashboard.html">Back</a>
+</header>
+
+<main class="dashboard">
+  <section class="card" id="productCard">
+    <h3 id="prodName">Product</h3>
+    <div id="prodMedia"></div>
+    <div id="timeline"></div>
+    <p class="small muted" id="prodMeta"></p>
+  </section>
+</main>
+
+<script src="scripts.js"></script>
+<script>
+  // read ?id= from url or if entire url passed, use that
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || location.href;
+  loadProductFromStorage(id);
+</script>
+</body>
+</html>

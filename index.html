@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PrakritiPath — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="topbar">
+    <div class="row">
+      <img src="logo.jpg" alt="logo" class="logo-small" />
+      <strong>PrakritiPath</strong>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </div>
+
+  <!-- Video background -->
+  <video autoplay muted loop id="bg-video">
+    <source src="herb1.mp4" type="video/mp4" />
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Center Card -->
+  <div class="center-card">
+    <img src="logo.jpg" alt="PrakritiPath" class="logo" />
+    <h1>PrakritiPath</h1>
+    <p class="tag">Bridging Tradition with Technology</p>
+
+    <div class="role-tabs">
+      <button class="tab active" data-role="farmer">Farmer</button>
+      <button class="tab" data-role="company">Company</button>
+      <button class="tab" data-role="customer">Customer</button>
+    </div>
+
+    <form id="loginForm" onsubmit="onLogin(event)">
+      <input id="login-identifier" type="text" placeholder="Phone or Email" required />
+      <input id="login-password" type="password" placeholder="Password" required />
+      <button class="btn">Login</button>
+    </form>
+
+    <p class="small">New? <a href="signup.html">Create account</a></p>
+  </div>
+
+<script src="scripts.js"></script>
+</body>
+</html>

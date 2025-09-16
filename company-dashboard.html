@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Dashboard — PrakritiPath</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="topbar">
+    <div class="row">
+      <img src="../logo.jpg" alt="logo" class="logo-small" />
+      <strong>PrakritiPath</strong>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="dashboard.html" class="active">Company Dashboard</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../login.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Background video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="../herb2.mp4" type="video/mp4" />
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard">
+    <div class="card">
+      <h2>Process Batches</h2>
+      <div class="batchItem">🌱 Tulsi Batch — Ready to Process</div>
+      <button class="btn small">Mark as Processed</button>
+    </div>
+
+    <div class="card">
+      <h2>Shipments</h2>
+      <div class="batchItem">📦 Ashwagandha Medicine — Shipped</div>
+      <div class="batchItem">📦 Tulsi Medicine — Pending Dispatch</div>
+    </div>
+  </div>
+</body>
+</html>
